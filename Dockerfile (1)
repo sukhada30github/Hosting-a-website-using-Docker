@@ -1,0 +1,8 @@
+# Dockerfile for the Docker learning website
+# Build : docker build -t website:v1 .
+# Run   : docker run -d --name website-server -p 9090:80 website:v1
+FROM nginx:alpine
+LABEL maintainer="DevOpsGirl-Sukhada"
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+CMD ["nginx","-g","daemon off;"]
